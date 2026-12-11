@@ -1,0 +1,45 @@
+pluginManagement {
+    repositories {
+        // Duo: 国内镜像优先
+        maven { url = uri("https://maven.aliyun.com/repository/google") }
+        maven { url = uri("https://maven.aliyun.com/repository/public") }
+        maven { url = uri("https://maven.aliyun.com/repository/gradle-plugin") }
+        google {
+            content {
+                includeGroupByRegex("androidx.*")
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+            }
+        }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        // Duo: 国内镜像优先
+        maven { url = uri("https://maven.aliyun.com/repository/google") }
+        maven { url = uri("https://maven.aliyun.com/repository/public") }
+        maven { url = uri("https://maven.aliyun.com/repository/gradle-plugin") }
+        google {
+            content {
+                includeGroupByRegex("androidx.*")
+                includeGroupByRegex("com\\.android.*")
+                includeGroupByRegex("com\\.google.*")
+            }
+        }
+        mavenCentral()
+        maven("https://jitpack.io")
+    }
+}
+
+
+rootProject.name = "Gemini"
+include(":app")
+// Keep the upstream Termux source and AntiGem's Gradle/NDK configuration in separate directories.
+include(":termux-terminal-emulator")
+project(":termux-terminal-emulator").projectDir = file("termux-terminal-emulator-build")
+// am.apk (the `am` command's Java code) from the termux-am submodule (termux/TermuxAm), built for ai.antigem
+include(":termux-am")
+project(":termux-am").projectDir = file("termux-am-build")
